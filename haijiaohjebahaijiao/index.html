@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角hje_海角hje社区_海角hje生活圈</title>
+<meta name="description" content="海角hje是一个面向城市探索者的生活方式社区，汇聚特色店铺、周末线路、编辑故事与海角生活圈活动，带你发现海角hje的多面日常。">
+<meta name="keywords" content="海角hje,海角hje社区,海角hje生活圈,海角hje城市探索">
+<link rel="canonical" href="https://www.haijiaohje.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="海角hje_海角hje社区_海角hje生活圈">
+<meta property="og:description" content="海角hje生活方式社区：特色店铺、周末线路、编辑故事与海角生活圈活动，发现城市与海岸的多面日常。">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0B3C49">
+<style>
+:root{
+  --brand:#0B3C49;
+  --brand-2:#12736C;
+  --accent:#E4572E;
+  --accent-soft:#FBE6DD;
+  --ink:#17272E;
+  --ink-2:#4A5B62;
+  --line:#DCE4E6;
+  --bg:#F4F8F8;
+  --card:#FFFFFF;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(11,60,73,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .5em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{
+  position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0;
+}
+.skip:focus{left:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;flex:0 0 auto;
+}
+.logo .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  display:inline-block;
+}
+.nav{margin-left:auto}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand);
+}
+.nav ul{display:flex;gap:.25rem}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;
+  color:var(--ink);font-weight:500;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#082F3A 0%,#0B3C49 45%,#12736C 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle at center,rgba(228,87,46,.35),transparent 62%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:var(--max);margin:0 auto;padding:clamp(2.6rem,7vw,5.2rem) 1.1rem clamp(2.4rem,6vw,4rem);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+  position:relative;z-index:1;
+}
+.eyebrow{
+  display:inline-block;font-size:.82rem;letter-spacing:.18em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.9rem,5.2vw,3.2rem);font-weight:800;letter-spacing:.5px;
+  margin-bottom:.7rem;
+}
+.hero h1 em{font-style:normal;color:#FFC9A8}
+.hero p.lead{
+  color:#D6E7E6;font-size:clamp(1rem,2.2vw,1.12rem);max-width:44ch;margin:0 0 1.6rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(228,87,46,.35)}
+.btn-primary:hover{background:#ff6a3f;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px)}
+.hero-figure{
+  border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-figure img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
+.hero-stats{
+  display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap;
+}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#FFC9A8;line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:#B9D3D1}
+
+/* Section base */
+.section{max-width:var(--max);margin:0 auto;padding:clamp(2.4rem,6vw,4.2rem) 1.1rem}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.45rem,3.6vw,2.05rem);font-weight:800;color:var(--brand)}
+.section-head p{color:var(--ink-2);margin:.3rem 0 0}
+.tag{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--accent);
+  font-weight:700;margin-bottom:.4rem;
+}
+
+/* Filters */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-wrap{
+  margin-left:auto;display:flex;gap:.5rem;align-items:center;
+}
+.search-wrap input{
+  padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-family:inherit;font-size:.9rem;min-width:14rem;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus-visible{border-color:var(--brand-2)}
+.result-note{font-size:.86rem;color:var(--ink-2);width:100%}
+
+/* Cards */
+.card-grid{
+  display:grid;gap:1.2rem;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-4px);box-shadow:var(--shadow);border-color:#C3D6D8;
+}
+.card-media{position:relative;overflow:hidden;background:#e8f0f0}
+.card-media img{
+  width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s;
+}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.card-cat{
+  font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--brand-2);margin-bottom:.35rem;
+}
+.card h3{font-size:1.06rem;font-weight:700;margin:0 0 .4rem;color:var(--ink)}
+.card p{font-size:.9rem;color:var(--ink-2);margin:0 0 .9rem;flex:1}
+.card-meta{
+  display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--ink-2);
+  border-top:1px dashed var(--line);padding-top:.7rem;
+}
+.like-btn{
+  margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;
+  padding:.22rem .65rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Split feature */
+.split{
+  background:linear-gradient(160deg,#fff, #EDF5F5);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.split-inner{
+  max-width:var(--max);margin:0 auto;padding:clamp(2.4rem,6vw,4rem) 1.1rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.split-inner h2{font-size:clamp(1.4rem,3.4vw,2rem);color:var(--brand)}
+.split-inner p{color:var(--ink-2)}
+.figure-rounded{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.figure-rounded img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+.info-list{margin-top:1.1rem;display:grid;gap:.7rem}
+.info-list li{
+  display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;
+}
+.info-list .mark{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--brand-2);color:#fff;font-size:.78rem;display:grid;place-items:center;margin-top:.15rem;
+}
+
+/* Timeline / journal */
+.timeline{display:grid;gap:1rem}
+.entry{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;transition:border-color .2s,box-shadow .2s;
+}
+.entry:hover{border-color:#C3D6D8;box-shadow:var(--shadow)}
+.entry-head{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.entry-date{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.entry-tag{
+  font-size:.74rem;background:var(--accent-soft);color:#8E3A17;
+  padding:.15rem .6rem;border-radius:999px;font-weight:600;
+}
+.entry h3{font-size:1.05rem;margin:0}
+.entry p{font-size:.92rem;color:var(--ink-2);margin:.3rem 0 0}
+.entry-foot{display:flex;gap:.6rem;margin-top:.8rem;align-items:center;flex-wrap:wrap}
+.mini-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .75rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn[aria-pressed="true"]{
+  background:var(--brand);border-color:var(--brand);color:#fff;
+}
+.entry .expand-body{
+  display:none;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);
+  font-size:.9rem;color:var(--ink-2);
+}
+.entry.open .expand-body{display:block}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:820px}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;
+  transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--brand-2)}
+.faq summary{
+  cursor:pointer;font-weight:700;color:var(--brand);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:1.3rem;color:var(--accent);font-weight:700;line-height:1;
+}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;font-size:.92rem;color:var(--ink-2)}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#fff;
+}
+.cta-inner{
+  max-width:var(--max);margin:0 auto;padding:clamp(2.2rem,5vw,3.4rem) 1.1rem;
+  display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;
+}
+.cta-inner h2{font-size:clamp(1.35rem,3.2vw,1.9rem);margin:0 0 .4rem}
+.cta-inner p{margin:0;color:#CBE2E0;max-width:52ch}
+
+/* Footer */
+.site-footer{background:#082A33;color:#C3D8D8;padding:2.6rem 1.1rem 1.4rem}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;
+  display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:1.8rem;
+}
+.footer-brand .logo{color:#fff;font-size:1.25rem}
+.footer-brand p{font-size:.88rem;color:#9CB8B7;margin:.6rem 0 0;max-width:36ch}
+.site-footer h3{font-size:.9rem;letter-spacing:.12em;color:#fff;margin-bottom:.7rem;text-transform:uppercase}
+.site-footer li{margin-bottom:.4rem;font-size:.88rem}
+.site-footer a{color:#B7CFCE}
+.site-footer a:hover{color:#FFC9A8}
+.footer-bottom{
+  max-width:var(--max);margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.8rem;color:#8FAAAA;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* Back to top + toast */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(11,60,73,.3);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s;z-index:150;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;background:rgba(8,42,51,.55);display:none;
+  place-items:center;padding:1rem;z-index:160;
+}
+.modal.open{display:grid}
+.modal-card{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.5rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;
+}
+.modal-card h3{color:var(--brand);margin-bottom:.4rem}
+.modal-card p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{
+  position:absolute;top:.7rem;right:.8rem;background:none;border:none;font-size:1.3rem;
+  cursor:pointer;color:var(--ink-2);line-height:1;
+}
+.modal-close:hover{color:var(--accent)}
+.modal-card textarea{
+  width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;
+  padding:.7rem;font-family:inherit;font-size:.92rem;margin:.6rem 0;resize:vertical;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--brand-2);color:var(--brand)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{order:-1}
+  .split-inner{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .search-wrap{margin-left:0;width:100%}
+  .search-wrap input{flex:1;min-width:0}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .header-inner{flex-wrap:wrap}
+  .nav{margin-left:auto;order:3;width:100%}
+  .nav-toggle{display:inline-block;margin-left:auto}
+  .nav ul{display:none;flex-direction:column;gap:.15rem;padding:.5rem 0 .7rem}
+  .nav.open ul{display:flex}
+  .nav a{border-radius:10px;padding:.6rem .9rem}
+  .hero-stats{gap:1.1rem}
+  .card-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;gap:1.4rem}
+  .cta-inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="海角hje 首页"><span class="dot" aria-hidden="true"></span>海角hje</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">☰ 菜单</button>
+    <nav class="nav" id="primary-nav" aria-label="站内导航">
+      <ul>
+        <li><a href="#discover" class="active">探索</a></li>
+        <li><a href="#life" >生活圈</a></li>
+        <li><a href="#journal">编辑手记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">城市与海岸的日常样本</span>
+      <h1 id="hero-title">海角hje：把<em>海角生活圈</em>装进每一个平凡周末</h1>
+      <p class="lead">海角hje 是一座关于探索与相聚的生活方式社区。我们走访街角小店、整理可复制的周末线路、记录真实的海角hje生活片段，让每一次出门都有清晰的方向与回响。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#discover">开始探索海角hje</a>
+        <a class="btn btn-ghost" href="#join">了解社区方式</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>186</strong><span>收录的本地场景</span></div>
+        <div><strong>42</strong><span>条周末推荐线路</span></div>
+        <div><strong>9,300+</strong><span>海角hje社区成员</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="海角hje清晨的海岸线，海浪拍打礁石与远处灯塔" width="1200" height="825" loading="eager">
+    </figure>
+  </div>
+</section>
+
+<main id="main">
+
+  <section class="section" id="discover" aria-labelledby="discover-title">
+    <div class="section-head">
+      <span class="tag">EXPLORE</span>
+      <h2 id="discover-title">海角hje 精选场景：按心情挑选去处</h2>
+      <p>从清晨的街角咖啡，到傍晚的堤岸散步，海角hje 把分散在城市与海岸之间的好去处整理成可检索的场景卡片。用分类或关键词筛选，找到此刻你真正想去的地方。</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="场景筛选">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-cat="巷弄" aria-pressed="false">巷弄</button>
+      <button class="chip" type="button" data-cat="海岸" aria-pressed="false">海岸</button>
+      <button class="chip" type="button" data-cat="市集" aria-pressed="false">市集</button>
+      <button class="chip" type="button" data-cat="安静" aria-pressed="false">安静</button>
+      <div class="search-wrap">
+        <label class="sr-only" for="scene-search" style="position:absolute;left:-999px">搜索海角hje场景</label>
+        <input id="scene-search" type="search" placeholder="搜索店铺、街区或关键词…" autocomplete="off">
+      </div>
+      <p class="result-note" id="result-note" aria-live="polite">共 8 个场景</p>
+    </div>
+
+    <div class="card-grid" id="scene-grid">
+      <article class="card" data-cat="巷弄" data-keywords="咖啡 手冲 老巷 门牌 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=80" alt="海角hje老巷子里的手冲咖啡馆，木门前摆着两把椅子" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">巷弄 · 咖啡</span>
+          <h3>十八号门牌手冲小馆</h3>
+          <p>开在窄巷尽头的六座小店，只做当季单品豆。店主会根据天气调整水温，午后光线穿过窗格时最值得来。</p>
+          <div class="card-meta">
+            <span>步行可达</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">128</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="海岸" data-keywords="堤岸 日落 海风 灯塔 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="海角hje堤岸日落，海风中人们沿着防波堤散步" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">海岸 · 日落</span>
+          <h3>灯塔堤岸的黄昏步道</h3>
+          <p>全长一点二公里的平缓步道，日落前半小时海面会变成暖橙色。沿途有三处观景平台，适合慢走与发呆。</p>
+          <div class="card-meta">
+            <span>免费开放</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">243</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="市集" data-keywords="市集 手作 周末 摊位 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80" alt="海角hje周末手作市集，摊主在布置木质货架与布艺商品" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">市集 · 手作</span>
+          <h3>周六清晨的旧货与手作集</h3>
+          <p>四十余个摊位轮换出摊，以陶器、织物与旧书为主。海角hje 编辑会在每月第一个周六现场记录摊主故事。</p>
+          <div class="card-meta">
+            <span>每周六 07:30</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">176</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="安静" data-keywords="书店 阅读 安静 天窗 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="海角hje二层书店，天窗下方的长桌与整墙书架" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">安静 · 阅读</span>
+          <h3>有长桌的二层书房</h3>
+          <p>不卖咖啡只提供热水，书架按“可借阅”和“仅陈列”分区。适合需要长时间专注的午后，窗边位置先到先得。</p>
+          <div class="card-meta">
+            <span>轻语环境</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">95</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="巷弄" data-keywords="面馆 老味道 午市 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80" alt="海角hje街边面馆的开放式厨房，师傅正在下面" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">巷弄 · 老味道</span>
+          <h3>只开午市的三款汤面</h3>
+          <p>菜单常年挂在墙上，三款汤面任选。汤头每日现熬，售完即止。海角hje 的建议是尽量在十一点前到店。</p>
+          <div class="card-meta">
+            <span>售完即止</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">212</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="海岸" data-keywords="礁石 潮间带 观察 自然 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80" alt="海角hje退潮后的礁石滩，海水留在石缝间形成小水洼" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">海岸 · 观察</span>
+          <h3>退潮时段的礁石滩</h3>
+          <p>每月大潮前后两小时最适合观察。请穿防滑鞋、不带走任何生物，海角hje 会同步发布当月潮汐参考时间。</p>
+          <div class="card-meta">
+            <span>注意潮汐</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">158</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="市集" data-keywords="夜市 小吃 排队 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="海角hje傍晚夜市，摊位灯光点亮整条街巷" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">市集 · 夜市</span>
+          <h3>六点后亮灯的小吃长街</h3>
+          <p>不足两百米的街道聚集了二十多个熟食摊，适合按“先咸后甜”的顺序吃。周边少停车位，建议公共交通前往。</p>
+          <div class="card-meta">
+            <span>18:00 亮灯</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">287</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="安静" data-keywords="庭院 植物 慢生活 海角hje">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="海角hje老宅庭院里的绿植角落，藤椅与小圆桌" width="800" height="500" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">安静 · 庭院</span>
+          <h3>可以坐一下午的绿荫院子</h3>
+          <p>老宅改造的小院，供应花茶与简单点心。四人以上需提前预约，院中植物皆为可触摸品种，请勿折枝。</p>
+          <div class="card-meta">
+            <span>建议预约</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="count">134</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="split" id="life" aria-labelledby="life-title">
+    <div class="split-inner">
+      <div>
+        <span class="tag">CIRCLE</span>
+        <h2 id="life-title">海角hje 生活圈：让相遇有固定的节奏</h2>
+        <p>海角hje 生活圈不追求热闹，而是把同城的人按兴趣聚成小组：徒步、手作、摄影、旧物交换。每个小组每月固定一次线下活动，规模控制在十五人以内，保证彼此能记住名字。</p>
+        <ul class="info-list">
+          <li><span class="mark">1</span><span><strong>线路共走</strong>：每月第二个周日发布海岸或山脊线路，报名后自动获得集合点与装备提示。</span></li>
+          <li><span class="mark">2</span><span><strong>主题共修</strong>：手作、写作、胶片冲洗等小组制课程，由社区成员轮值主持，材料费透明。</span></li>
+          <li><span class="mark">3</span><span><strong>旧物流转</strong>：每季度一次的交换现场，鼓励自带容器与帆布袋，减少一次性包装。</span></li>
+          <li><span class="mark">4</span><span><strong>记录回响</strong>：活动结束后由编辑整理图文，只在海角hje社区内保留完整记录。</span></li>
+        </ul>
+      </div>
+      <figure class="figure-rounded">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="海角hje生活圈成员在海边草地上围坐交流" width="900" height="675" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="journal" aria-labelledby="journal-title">
+    <div class="section-head">
+      <span class="tag">JOURNAL</span>
+      <h2 id="journal-title">海角hje 编辑手记：最近的记录与更新</h2>
+      <p>这里是我们对海角hje的持续观察，包括线路微调、店铺变化与季节性提醒。点开任意条目可查看完整内容。</p>
+    </div>
+
+    <div class="timeline" id="journal-list">
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-date">2026-12-18</span>
+          <span class="entry-tag">线路更新</span>
+          <h3>灯塔堤岸步道冬季照明调整</h3>
+        </div>
+        <p>堤岸中段的检修已完成，夜间照明提前至十七时开启。黄昏后的步行体验更完整，但海风偏冷，建议加一条围巾。</p>
+        <div class="entry-foot">
+          <button class="mini-btn expand-btn" type="button" aria-expanded="false">展开全文</button>
+          <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="mini-btn share-btn" type="button">复制链接</button>
+        </div>
+        <div class="expand-body">补充说明：检修期间临时封闭的三个平台现已全部恢复开放。海角hje编辑在十二月的两次实地走访中确认，路面防滑处理到位，但靠近水面的最后五十米仍建议放慢脚步，尤其携带儿童同行时。若遇大风预警，我们将通过社区公告提前通知改期。</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-date">2026-12-09</span>
+          <span class="entry-tag">店铺变化</span>
+          <h3>十八号门牌手冲小馆更换冬季豆单</h3>
+        </div>
+        <p>新一季选用两支中浅烘豆，酸度更明亮。店主同时把营业时间调整为十二时到十九时，周二固定休息。</p>
+        <div class="entry-foot">
+          <button class="mini-btn expand-btn" type="button" aria-expanded="false">展开全文</button>
+          <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="mini-btn share-btn" type="button">复制链接</button>
+        </div>
+        <div class="expand-body">我们询问了调整原因，店主表示冬季午后客流更集中，把开门时间推后能让烘焙准备更从容。海角hje建议前往前先看一眼社区内的营业时间标记，我们会在每周一统一核对更新。</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-date">2026-11-27</span>
+          <span class="entry-tag">活动预告</span>
+          <h3>季度旧物流转现场开放报名</h3>
+        </div>
+        <p>本季主题为“可以修好的东西”，现场设有基础缝补与木器打磨摊位，鼓励带到现场而非直接丢弃。</p>
+        <div class="entry-foot">
+          <button class="mini-btn expand-btn" type="button" aria-expanded="false">展开全文</button>
+          <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="mini-btn share-btn" type="button">复制链接</button>
+        </div>
+        <div class="expand-body">活动限制六十人，分两个时段入场。请自带容器与帆布袋，现场不提供一次性用品。维修工具由社区统一准备，但贵重物品的拆装仍建议自行评估风险。海角hje会在活动结束后一周内发布图文记录。</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-date">2026-11-14</span>
+          <span class="entry-tag">季节提醒</span>
+          <h3>礁石滩观察进入低潮窗口期</h3>
+        </div>
+        <p>秋末清晨的低潮时段更适合观察，但日出后温差明显。海角hje提醒：不带走生物、不翻动礁石，离开时随手带走垃圾。</p>
+        <div class="entry-foot">
+          <button class="mini-btn expand-btn" type="button" aria-expanded="false">展开全文</button>
+          <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+          <button class="mini-btn share-btn" type="button">复制链接</button>
+        </div>
+        <div class="expand-body">我们整理了三条安全提示：一是必须两人以上同行；二是在手机上记下当日退潮时间并提前四十分钟撤离潮湿区域；三是穿有纹路的橡胶鞋底，避免在长有藻类的石面上滑倒。海角hje每年都会重复这些提醒，因为重复才有效。</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <span class="tag">FAQ</span>
+      <h2 id="faq-title">关于海角hje 的常见问题</h2>
+      <p>关于社区、活动与内容更新的说明，集中在这里。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>海角hje 生活圈是收费的吗？</summary>
+        <p>线上内容与检索完全免费。线下活动仅收取分摊的材料费或场地费，明细会在报名页公开，不设会员门槛。</p>
+      </details>
+      <details>
+        <summary>如何推荐一个值得收录的场景？</summary>
+        <p>你可以通过本页底部的投稿入口提交信息，包括位置、营业时间与一段简单描述。编辑会在两周内实地走访后再决定是否收录。</p>
+      </details>
+      <details>
+        <summary>编辑手记里的时间信息会过期吗？</summary>
+        <p>会。店铺与线路可能调整，我们每周核对一次海角hje场景卡片的基础信息，重大变化会在手记中单独说明并标注日期。</p>
+      </details>
+      <details>
+        <summary>可以转载海角hje 的内容吗？</summary>
+        <p>欢迎在注明来源的前提下署名转载，请保留原文链接。活动照片若涉及可识别人物，需先获得当事人同意再发布。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band" id="join" aria-labelledby="join-title">
+    <div class="cta-inner">
+      <div>
+        <h2 id="join-title">成为海角hje 的一员</h2>
+        <p>无论你是刚搬来的新邻居，还是熟悉每个街角的老居民，都可以把这里当作起点。提交你的场景推荐，或者报名下一次共走。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" id="submit-open">我要投稿</button>
+        <button class="btn btn-ghost" type="button" id="report-open">反馈问题</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo"><span class="dot" aria-hidden="true"></span>海角hje</span>
+      <p>海角hje 是一个关于城市与海岸日常的生活方式社区，提供可检索的场景、可参与的线路与可回溯的记录，让每一次出门都值得。</p>
+    </div>
+    <div>
+      <h3>浏览</h3>
+      <ul>
+        <li><a href="#discover">精选场景</a></li>
+        <li><a href="#life">生活圈</a></li>
+        <li><a href="#journal">编辑手记</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>参与</h3>
+      <ul>
+        <li><a href="#join">投稿入口</a></li>
+        <li><a href="#join">问题反馈</a></li>
+        <li><a href="#discover">场景搜索</a></li>
+        <li><a href="#life">小组报名</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 海角hje 生活社区</span>
+    <span>内容更新于 2026 年 12 月 24 日</span>
+  </div>
+</footer>
+
+<button class="to-top" type="button" id="to-top" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="submit-title">投稿入口</h3>
+    <p>请描述你想推荐的海角hje场景或活动，编辑会在两周内回复。</p>
+    <label for="submit-text" style="position:absolute;left:-999px">投稿内容</label>
+    <textarea id="submit-text" placeholder="例：一条适合清晨散步的堤岸小路，入口在旧码头西侧……"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline" type="button" data-close>稍后再说</button>
+      <button class="btn btn-primary" type="button" id="submit-send">提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="report-title">反馈问题</h3>
+    <p>如果页面信息有误或链接失效，请告诉我们，我们会尽快核对修正。</p>
+    <label for="report-text" style="position:absolute;left:-999px">反馈内容</label>
+    <textarea id="report-text" placeholder="请描述具体问题与所在位置…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" id="report-send">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('active');});
+        a.classList.add('active');
+      });
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Scene filter + search */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#scene-grid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('scene-search');
+  var resultNote = document.getElementById('result-note');
+  var emptyNote = null;
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchCat = (activeCat === 'all') || (cat === activeCat);
+      var matchQ = (!q) || kw.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 个场景';
+    if (visible === 0) {
+      if (!emptyNote) {
+        emptyNote = document.createElement('p');
+        emptyNote.className = 'empty-note';
+        emptyNote.textContent = '没有找到匹配的海角hje场景，试试换个关键词或选择“全部”。';
+        document.getElementById('scene-grid').appendChild(emptyNote);
+      }
+      emptyNote.style.display = 'block';
+    } else if (emptyNote) {
+      emptyNote.style.display = 'none';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); applyFilter(); }
+    });
+  }
+
+  /* Likes */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if (pressed) {
+        countEl.textContent = n - 1;
+        btn.setAttribute('aria-pressed','false');
+      } else {
+        countEl.textContent = n + 1;
+        btn.setAttribute('aria-pressed','true');
+      }
+    });
+  });
+
+  /* Journal expand */
+  document.querySelectorAll('.expand-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var entry = btn.closest('.entry');
+      var open = entry.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起全文' : '展开全文';
+    });
+  });
+
+  /* Favorite toggle */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.textContent = pressed ? '☆ 收藏' : '★ 已收藏';
+      showToast(pressed ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* Share / copy link */
+  function copyLink(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以去分享了');
+      }).catch(function(){
+        showToast('复制失败，请手动保存地址栏链接');
+      });
+    } else {
+      var tmp = document.createElement('input');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); showToast('链接已复制，可以去分享了'); }
+      catch(e){ showToast('复制失败，请手动保存地址栏链接'); }
+      document.body.removeChild(tmp);
+    }
+  }
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', copyLink);
+  });
+
+  /* Modals */
+  var submitModal = document.getElementById('submit-modal');
+  var reportModal = document.getElementById('report-modal');
+  function openModal(m){ m.classList.add('open'); var t = m.querySelector('textarea'); if (t) t.focus(); }
+  function closeModal(m){ m.classList.remove('open'); }
+
+  document.getElementById('submit-open').addEventListener('click', function(){ openModal(submitModal); });
+  document.getElementById('report-open').addEventListener('click', function(){ openModal(reportModal); });
+
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.closest('.modal');
+      if (m) closeModal(m);
+    });
+  });
+  [submitModal, reportModal].forEach(function(m){
+    m.addEventListener('click', function(e){
+      if (e.target === m) closeModal(m);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (submitModal.classList.contains('open')) closeModal(submitModal);
+      if (reportModal.classList.contains('open')) closeModal(reportModal);
+    }
+  });
+
+  document.getElementById('submit-send').addEventListener('click', function(){
+    var t = document.getElementById('submit-text').value.trim();
+    if (t.length < 4) { showToast('内容再写详细一些吧'); return; }
+    closeModal(submitModal);
+    document.getElementById('submit-text').value = '';
+    showToast('投稿已收到，编辑会尽快联系你');
+  });
+  document.getElementById('report-send').addEventListener('click', function(){
+    var t = document.getElementById('report-text').value.trim();
+    if (t.length < 4) { showToast('请补充一下具体问题'); return; }
+    closeModal(reportModal);
+    document.getElementById('report-text').value = '';
+    showToast('反馈已提交，感谢你的提醒');
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Initial filter state */
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "海角hje",
+      "url": "https://www.haijiaohje.com/",
+      "inLanguage": "zh-CN",
+      "description": "海角hje 生活方式社区，提供城市与海岸场景检索、周末线路与编辑记录。"
+    },
+    {
+      "@type": "Organization",
+      "name": "海角hje",
+      "url": "https://www.haijiaohje.com/",
+      "description": "海角hje 是一个面向城市探索者的生活方式社区与内容平台。",
+      "areaServed": "CN",
+      "sameAs": []
+    }
+  ]
+}
+</script>
+</body>
+</html>
